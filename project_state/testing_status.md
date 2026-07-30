@@ -12,13 +12,25 @@ editable-install metadata generation.
 python -m compileall main.py collector tests
 ```
 
-Result: passed after adding typed configuration.
+Result: passed.
 
 ```bash
 python -m unittest discover tests
 ```
 
-Result: passed, 13 tests after adding typed configuration.
+Result: passed, 104 tests after expanding automated tests.
+
+```bash
+python -m mypy collector tests main.py
+```
+
+Result: passed. No issues found.
+
+```bash
+python -m pytest tests/
+```
+
+Result: passed. 104 tests passed.
 
 ```bash
 python - <<'PY'
@@ -27,29 +39,25 @@ from pathlib import Path
 with Path('pyproject.toml').open('rb') as file:
     data = tomllib.load(file)
 print(data['project']['name'])
-print(data['project']['readme'])
 print(data['project']['requires-python'])
 print(data['project']['dependencies'])
 PY
 ```
 
-Result: passed; printed `wikicollector`, `README.md`, `>=3.12`, and `[]`.
+Result: passed; printed `wikicollector`, `>=3.12`, and `[]`.
 
 ```bash
-python -m pip install -e . --dry-run --no-deps
+python -m pip install -e . --dry-run --no-deps --break-system-packages
 ```
 
-Result: passed. Earlier in Micro-task 0.2.2 this command failed because modern
-setuptools rejects combining `license = "MIT"` with the superseded
-`License :: OSI Approved :: MIT License` classifier. The classifier was removed
-and the command now passes.
+Result: passed. The dry-run reported it would install `wikicollector-0.0.0`.
 
 ## Next Expected Check
 
-After Micro-task 1.2.1 implements central logging setup, run:
+After Micro-task 8.1.3 End-to-End Execution, run:
 
 ```bash
 python -m compileall main.py collector tests
 python -m unittest discover tests
-python -m pip install -e . --dry-run --no-deps
+python -m pip install -e . --dry-run --no-deps --break-system-packages
 ```

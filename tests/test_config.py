@@ -5,16 +5,17 @@ settings. Catching bad settings early is cheaper than discovering them after an
 API call, filesystem write, or export operation has already started.
 """
 
-from pathlib import Path
 import unittest
+import pathlib
+from pathlib import Path
 
 from collector.config import (
-    APIConfig,
     DEFAULT_API_RETRY_COUNT,
     DEFAULT_API_TIMEOUT_SECONDS,
     DEFAULT_CACHE_DIRECTORY,
     DEFAULT_EXPORT_FORMAT,
     DEFAULT_OUTPUT_DIRECTORY,
+    APIConfig,
     ExportConfig,
     PathConfig,
     WikiCollectorConfig,
@@ -43,12 +44,12 @@ class ConfigurationDefaultsTests(unittest.TestCase):
         """CLI-provided path strings should become ``Path`` objects."""
 
         paths = PathConfig(
-            output_directory="collected_articles",
-            cache_directory="cache_files",
+            output_directory=pathlib.Path("custom_out"),
+            cache_directory=pathlib.Path("custom_cache"),
         )
 
-        self.assertEqual(paths.output_directory, Path("collected_articles"))
-        self.assertEqual(paths.cache_directory, Path("cache_files"))
+        self.assertEqual(paths.output_directory, Path("custom_out"))
+        self.assertEqual(paths.cache_directory, Path("custom_cache"))
 
     def test_export_format_is_normalized(self) -> None:
         """User-provided export formats should be case-insensitive."""
@@ -65,13 +66,13 @@ class ConfigurationValidationTests(unittest.TestCase):
         """An empty output path cannot be used safely for storage."""
 
         with self.assertRaisesRegex(ConfigurationError, "output_directory"):
-            PathConfig(output_directory="")
+            PathConfig(output_directory="")  # type: ignore[arg-type]
 
     def test_empty_cache_path_is_rejected(self) -> None:
         """An empty cache path cannot be used safely for cache files."""
 
         with self.assertRaisesRegex(ConfigurationError, "cache_directory"):
-            PathConfig(cache_directory="")
+            PathConfig(cache_directory="")  # type: ignore[arg-type]
 
     def test_non_positive_timeout_is_rejected(self) -> None:
         """Timeouts must be positive so API operations have a real limit."""

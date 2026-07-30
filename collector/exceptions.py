@@ -44,13 +44,11 @@ class ConfigurationError(WikiCollectorError):
 
 
 class APIError(WikiCollectorError):
-    """Raised when Wikipedia or MediaWiki API operations fail.
-
-    Examples:
-        Network timeouts, malformed API responses, rate-limit failures, and
-        unexpected HTTP status codes should be translated into this exception or
-        one of its future subclasses.
+    """Raised when an external API fails, such as network timeouts or malformed responses.
+    
+    This keeps HTTP libraries from leaking their own specific exceptions into our business logic.
     """
+    pass
 
 
 class StorageError(WikiCollectorError):

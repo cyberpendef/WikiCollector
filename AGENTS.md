@@ -224,7 +224,7 @@ For every Python file:
 - Explain any new Python API, SDK, standard-library module, third-party package, framework concept, or design pattern using multi-line comments near first use.
 - Keep comments accurate and useful. Do not add meaningless comments like "increment i" unless the line participates in a larger idea.
 - Explain WHY the code exists, not only WHAT it does.
-- Use this style when introducing modules, APIs, SDKs, or concepts:
+- Here is an example code snippet for commenting style. Note that this is not an exact template, but only an example to show the commenting style. You have to Add heavy comments at each line of code explaining code logic.
 ```python
 import pathlib
 # ^ The `pathlib` module is part of Python's standard library.
@@ -264,7 +264,6 @@ For functions/classes:
 Important balance:
 - The code must remain readable and professional.
 - Heavy comments are required because this project is educational.
-- If comments become too noisy, prefer a short explanatory block before a logical section plus precise line comments on the most important lines.
 ## Requirements
 - Python 3.12 or newer.
 The current skeleton has no runtime third-party dependencies.
@@ -289,3 +288,5 @@ Documentation is part of the implementation, not a cleanup task.
 - `tests/`: automated tests.
 - `project_state/`: durable project memory and handoff documentation.
 See `project_state/wiki_collector_development_plan.md` for the full Architecture, sprint and micro-task plan.
+# Note:
+Also me sure to add any improvements or extra phases, sprints, or micro-tasks to the `Sprint Plan` in `project_state/wiki_collector_development_plan.md` file if it is neccessary.

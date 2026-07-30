@@ -12,6 +12,7 @@ ARCHITECTURE: Thin entry point.
 """
 
 from collector.cli import main
+
 # ^ This import delegates application startup to the CLI layer.
 #   Importing this function should not parse arguments or perform work by
 #   itself. Work starts only when ``main()`` is called below.

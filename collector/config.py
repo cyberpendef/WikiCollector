@@ -11,19 +11,19 @@ CONCEPT: Typed configuration.
 """
 
 from dataclasses import dataclass, field
+
 # ^ ``dataclasses`` is part of Python's standard library.
 #   A dataclass is a concise way to define classes that mainly store data.
 # CONCEPT: Dataclass configuration objects.
 #   Dataclasses generate useful methods such as ``__init__`` automatically, so
 #   configuration code can focus on defaults and validation instead of boilerplate.
 from pathlib import Path
+
 # ^ ``pathlib`` is part of Python's standard library.
 #   ``Path`` represents filesystem paths as objects instead of plain strings.
 # BEST PRACTICE: Prefer ``Path`` for new Python code because it works across
 #   Linux, macOS, and Windows and makes path operations explicit.
-
 from collector.exceptions import ConfigurationError
-
 
 DEFAULT_OUTPUT_DIRECTORY = Path("wiki_collection")
 DEFAULT_CACHE_DIRECTORY = Path(".wikicollector_cache")

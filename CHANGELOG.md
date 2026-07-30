@@ -22,6 +22,22 @@ This project follows a simple human-readable changelog during early development.
 - Added tests for exception inheritance and message preservation.
 - Added typed configuration objects and validation in `collector.config`.
 - Added tests for configuration defaults, normalization, and invalid values.
+- Added central logging setup in `collector.logging`.
+- Added tests for logging setup in `tests/test_logging.py`.
+- Added core domain models in `collector.models`.
+- Added tests for core domain models in `tests/test_models.py`.
+- Added API Client Protocol and `MediaWikiClient` with retry logic in `collector.api`.
+- Added fake client for tests in `tests/test_api.py` and mocked tests in `tests/test_mediawiki_client.py`.
+- Added Storage Interface Protocol in `collector.storage` and fake implementation in `tests/test_storage.py`.
+- Added FilesystemArticleStorage implementation in `collector.storage`.
+- Added ResumeManifest and JSONResumeManifest in `collector.resume`.
+- Added ArticleCollectionService in `collector.services` for orchestrating downloads.
+- Added Exporter protocol, MarkdownExporter, and ObsidianExporter in `collector.exporters`.
+- Added Cache protocol, InMemoryCache, and FilesystemCache in `collector.cache`.
+- Added SQLite full-text search indexing placeholder/implementation in `collector.indexing`.
+- Added CLI arg parsing and commands in `collector.cli`.
+- Added robust type hints (mypy) and PEP8 formatting (ruff).
+- Added Release Readiness Checklist at `project_state/release_checklist.md`.
 
 ### Changed
 
@@ -33,8 +49,6 @@ This project follows a simple human-readable changelog during early development.
 
 ### Known Limitations
 
-- WikiCollector does not fetch, store, export, index, or search Wikipedia content yet.
-- The CLI currently returns success without doing collection work.
-- No configuration objects, domain models, project exceptions, API client, storage layer, cache, exporter, or index implementation exists yet.
-- No domain models, API client, storage layer, cache, exporter, or index implementation exists yet.
-- The workspace is not currently detected as a Git repository.
+- Only fetches single articles. Recursive category traversal and subcategory crawling are not yet implemented.
+- Images and multimedia are not downloaded.
+- Markdown conversion relies on Wikipedia extracts, so rich formatting/infoboxes are excluded.

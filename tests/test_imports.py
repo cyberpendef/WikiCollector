@@ -6,10 +6,12 @@ line parsing.
 """
 
 import importlib
+
 # ^ ``importlib`` is part of Python's standard library.
 #   It lets tests import modules by name, which is useful when checking a list
 #   of architecture modules without repeating nearly identical import lines.
 import unittest
+
 # ^ ``unittest`` is Python's built-in testing framework.
 #   WikiCollector may later use pytest for a richer developer experience, but
 #   using ``unittest`` now keeps the earliest skeleton runnable without adding a
@@ -42,12 +44,14 @@ class ImportSafetyTests(unittest.TestCase):
             # application code will rely on.
             importlib.import_module(module_name)
 
-    def test_cli_main_placeholder_returns_success_exit_code(self) -> None:
+    @unittest.mock.patch('collector.cli.questionary.select')
+    def test_cli_main_placeholder_returns_success_exit_code(self, mock_select: unittest.mock.MagicMock) -> None:
         """The temporary CLI placeholder should be callable and successful."""
+        mock_select.return_value.ask.return_value = "Only the single article 'Placeholder'"
 
         from collector.cli import main
 
-        self.assertEqual(main(), 0)
+        self.assertEqual(main(["collect", "Placeholder"]), 0)
 
 
 if __name__ == "__main__":
